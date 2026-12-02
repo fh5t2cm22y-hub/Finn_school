@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Element Match</title>
+<meta name="theme-color" content="#2457c5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23f3d36b'/><text x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='%231b2433'>Au</text></svg>">
+<style>
+:root{
+  --ink:#1b2433;--muted:#5d6779;--bg:#eef2f8;--card:#fff;--line:#d3d9e4;
+  --blue:#2457c5;--blue-soft:#e2eafb;
+  --green:#1d7f46;--green-soft:#d9f2e2;
+  --red:#b93a2c;--red-soft:#fbe1dd;
+  --amber:#8f5300;--amber-soft:#fcefd5;
+  --l0:#e3e7ee;--l1:#f4c3bc;--l2:#f8d7a4;--l3:#f1e48f;--l4:#c4e8af;--l5:#88d29e;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.4;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus{outline:none}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1{font-size:28px;margin:0 0 2px;line-height:1.15}
+h2{font-size:24px;margin:4px 0 8px}
+p{margin:8px 0}
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px 40px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.center{text-align:center}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;min-height:44px}
+.topbar .title{font-weight:700;font-size:18px}
+.back{background:none;border:none;color:var(--blue);font-weight:600;font-size:16px;padding:10px 6px 10px 0;width:80px;text-align:left}
+.spacer{width:80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.hero{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 18px;font-weight:600;min-height:50px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.good{background:var(--green);border-color:var(--green);color:#fff}
+.btn.bad{color:var(--red);border-color:var(--red)}
+.wide{display:flex;width:100%;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.linkbtn{background:none;border:none;color:var(--blue);font-weight:600;padding:10px 4px;font-size:15px}
+.linkbtn.danger{color:var(--red);display:block;margin:18px auto 0}
+.menu{display:grid;gap:10px}
+.menu button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;gap:2px}
+.menu b{font-size:19px}
+.menu span{color:var(--muted);font-size:15px}
+@media(min-width:620px){.menu{grid-template-columns:1fr 1fr}}
+.tip{color:var(--muted);font-size:15px;margin-top:14px}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
+.pbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--l0);margin:10px 0 8px;border:1px solid rgba(0,0,0,.08)}
+.pbar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
+.etile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,.14);border-radius:9px;background:var(--l0);padding:6px 2px 8px;min-height:68px;min-width:0}
+.etile b{font-size:24px;line-height:1.1}
+.etile span{font-size:11px;color:#2c3545;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.etile small{position:absolute;top:3px;left:6px;font-size:11px;color:#3a4352}
+.etile.big{width:88px;height:88px;flex:none}
+.etile.big b{font-size:36px}
+.etile.big span{font-size:12px}
+.lv0{background:var(--l0)}.lv1{background:var(--l1)}.lv2{background:var(--l2)}.lv3{background:var(--l3)}.lv4{background:var(--l4)}.lv5{background:var(--l5)}
+.logo-tile{background:#f3d36b}
+.pips{display:flex;gap:2px;margin-top:3px}
+.pips em{display:block;width:5px;height:5px;border-radius:50%;background:rgba(0,0,0,.15)}
+.pips em.on{background:rgba(0,0,0,.6)}
+.grid25{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.grid25 .etile.sel{outline:3px solid var(--blue);outline-offset:1px}
+.detail{display:flex;gap:14px;align-items:flex-start}
+.hint{color:#3a4352;font-size:15px;margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.chip{border-radius:8px;padding:4px 9px;font-size:14px;border:1px solid var(--line);background:#f7f8fb}
+.chip.ok{background:var(--green-soft);border-color:#9fd3b2}
+.chip.no{background:var(--red-soft);border-color:#eab0a7}
+.fc{text-align:center;min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.fc-name{font-size:40px;font-weight:700;margin:18px 0}
+.fc-sym{font-size:76px;font-weight:700;margin:8px 0;line-height:1.1}
+.fc .hint{max-width:440px;margin-top:12px}
+.q{text-align:center}
+.q-name{font-size:36px;font-weight:700;margin:6px 0 4px}
+.q-sym{font-size:60px;font-weight:700;margin:2px 0;line-height:1.15}
+.ansrow{display:flex;gap:10px;justify-content:center;margin:14px 0 4px}
+#ans{font:inherit;font-size:30px;font-weight:700;width:112px;text-align:center;padding:6px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+#ans:focus{outline:none;border-color:var(--blue)}
+#ans.ok{border-color:var(--green);background:var(--green-soft)}
+#ans.no{border-color:var(--red);background:var(--red-soft)}
+#ans.almost{border-color:var(--amber);background:var(--amber-soft)}
+.fb{margin-top:10px;border-radius:10px;padding:0 12px;text-align:left}
+.fb.ok,.fb.no,.fb.almost{padding:10px 12px}
+.fb.ok{background:var(--green-soft)}
+.fb.no{background:var(--red-soft)}
+.fb.almost{background:var(--amber-soft)}
+.sym{font-weight:700}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.choice{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:56px;font-weight:600;font-size:18px;padding:8px}
+.choice.ok{border-color:var(--green);background:var(--green-soft)}
+.choice.no{border-color:var(--red);background:var(--red-soft)}
+.choice:disabled{cursor:default;color:var(--ink)}
+.stats{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:15px;position:relative}
+.stats b{font-size:18px;font-variant-numeric:tabular-nums}
+.pen{position:absolute;left:58px;top:-6px;color:var(--red);font-weight:700;opacity:0;pointer-events:none}
+.pen.show{animation:pen .9s ease-out}
+@keyframes pen{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-18px)}}
+.board{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+.ncol{display:grid;grid-template-rows:repeat(5,1fr);gap:8px}
+.scol{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:8px}
+.mn,.ms{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:58px;font-weight:600;padding:6px;transition:background .12s,border-color .12s}
+.mn{font-size:18px;text-align:left;padding-left:14px}
+.ms{font-size:28px}
+.mn.sel,.ms.sel{border-color:var(--blue);background:var(--blue-soft)}
+.mn.ok,.ms.ok{border-color:var(--green);background:var(--green-soft)}
+.mn.no,.ms.no{border-color:var(--red);background:var(--red-soft);animation:shake .35s}
+.empty{visibility:hidden}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bigtime{font-size:52px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0}
+.bank{display:grid;gap:7px}
+.bank.ns{grid-template-columns:repeat(5,minmax(0,1fr))}
+.bank.sn{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bk{border:2px solid var(--line);background:#fff;border-radius:10px;min-height:50px;font-weight:600;padding:4px}
+.bank.ns .bk{font-size:22px}
+.bank.sn .bk{font-size:15px;min-height:46px}
+.bk.sel{border-color:var(--blue);background:var(--blue-soft)}
+.qcompact{padding:12px 16px}
+.wrong{padding-left:20px;margin:8px 0 0}
+.wrong li{margin-bottom:10px}
+.big2{flex-direction:column;align-items:flex-start;text-align:left;padding:14px 16px}
+.big2 b{font-size:19px}
+.big2 span{font-weight:400;font-size:15px;opacity:.92}
+@media(max-width:440px){.grid25 .etile span{font-size:10px;letter-spacing:-.2px}}
+@media(max-width:360px){.wrap{padding-left:10px;padding-right:10px}.grid25{gap:4px}.grid25 .etile span{font-size:9px;letter-spacing:-.3px}.mn{font-size:16px}.ms{font-size:24px}.fc-name{font-size:34px}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><noscript>This game needs JavaScript turned on.</noscript></main>
+<script>
+(function(){
+"use strict";
+
+/* The 25 elements on the quiz, in order of atomic number. */
+const ELEMENTS=[
+  {s:"H", n:"Hydrogen",  hint:"Just H. (He is helium and Hg is mercury.)"},
+  {s:"He",n:"Helium",    hint:"He: the first two letters of helium. Plain H is hydrogen."},
+  {s:"B", n:"Boron",     hint:"Just B."},
+  {s:"C", n:"Carbon",    hint:"Just C. Not Ca (calcium), Cl (chlorine), or Cu (copper)."},
+  {s:"N", n:"Nitrogen",  hint:"Just N. Na is sodium."},
+  {s:"O", n:"Oxygen",    hint:"Just O."},
+  {s:"F", n:"Fluorine",  hint:"Just F. Fe is iron."},
+  {s:"Na",n:"Sodium",    hint:"From natrium, an old name taken from natron, a salt the ancient Egyptians used. Sodium is not S or So."},
+  {s:"Mg",n:"Magnesium", hint:"Mg: the M and G in magnesium. Mercury is Hg."},
+  {s:"Al",n:"Aluminum",  hint:"Al: the first two letters of aluminum."},
+  {s:"Si",n:"Silicon",   hint:"Si: the first two letters of silicon. Plain S is sulfur."},
+  {s:"P", n:"Phosphorus",hint:"Just P. Watch out: potassium is K, not P."},
+  {s:"S", n:"Sulfur",    hint:"Just S. Si is silicon and Sn is tin."},
+  {s:"Cl",n:"Chlorine",  hint:"Cl: the C and L in chlorine (not Ch)."},
+  {s:"K", n:"Potassium", hint:"From kalium, a name that comes from an Arabic word for plant ashes. Potassium was first taken from potash, which was made from ashes."},
+  {s:"Ca",n:"Calcium",   hint:"Ca: the first two letters of calcium."},
+  {s:"Fe",n:"Iron",      hint:"From ferrum, the Latin word for iron. Iron is not I. I is iodine."},
+  {s:"Cu",n:"Copper",    hint:"From cuprum, named for the island of Cyprus, where the Romans got copper."},
+  {s:"Zn",n:"Zinc",      hint:"Zn: the Z and N in zinc."},
+  {s:"Ag",n:"Silver",    hint:"From argentum, the Latin word for silver. The country Argentina was named for silver."},
+  {s:"Sn",n:"Tin",       hint:"From stannum, the Latin word for tin."},
+  {s:"I", n:"Iodine",    hint:"Just I. Iron is Fe, not I."},
+  {s:"Au",n:"Gold",      hint:"From aurum, the Latin word for gold. Think: “Au! Give back my gold!”"},
+  {s:"Hg",n:"Mercury",   hint:"From hydrargyrum, from the Greek for “water-silver,” because mercury is a liquid metal."},
+  {s:"Pb",n:"Lead",      hint:"From plumbum, the Latin word for lead. Plumbers got their name from working with lead pipes."}
+];
+const BY={}; ELEMENTS.forEach(e=>{BY[e.s]=e;});
+
+/* Look-alikes, used for wrong choices and extra symbols on the Match board. */
+const CONFUSE={
+  H:["He","Hg"],He:["H","Hg"],Hg:["H","He","Mg"],
+  C:["Ca","Cl","Cu"],Ca:["C","Cl","Cu"],Cl:["C","Ca","Cu"],Cu:["C","Ca","Cl"],
+  S:["Si","Sn","Na"],Si:["S","Sn"],Sn:["S","Si","Na"],Na:["N","S","Sn"],N:["Na"],
+  F:["Fe"],Fe:["F","I"],I:["Fe"],
+  P:["Pb","K"],Pb:["P"],K:["P"],
+  Au:["Ag","Al"],Ag:["Au","Al"],Al:["Au","Ag"],
+  Mg:["Hg"],Zn:[],B:[],O:[]
+};
+
+const LEVELS=["New","Needs work","Getting there","Good","Solid","Mastered"];
+const KEY="elementMatch.v1";
+const app=document.getElementById("app");
+const $=q=>app.querySelector(q);
+let stopScreen=null, screenId=0;
+
+/* ---------- saved progress ---------- */
+function blank(){const p={};ELEMENTS.forEach(e=>{p[e.s]={lv:0,right:0,miss:0};});return {p:p,bestMatch:null,bestQuiz:{ns:null,sn:null}};}
+function load(){
+  const b=blank();
+  try{
+    const s=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(s&&s.p){
+      ELEMENTS.forEach(e=>{const r=s.p[e.s]; if(r){b.p[e.s].lv=Math.min(5,Math.max(0,r.lv|0)); b.p[e.s].right=r.right|0; b.p[e.s].miss=r.miss|0;}});
+      if(typeof s.bestMatch==="number") b.bestMatch=s.bestMatch;
+      if(s.bestQuiz){ if(typeof s.bestQuiz.ns==="number") b.bestQuiz.ns=s.bestQuiz.ns; if(typeof s.bestQuiz.sn==="number") b.bestQuiz.sn=s.bestQuiz.sn; }
+    }
+  }catch(err){}
+  return b;
+}
+let state=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(err){}}
+/* cap: the highest level this kind of answer can earn.
+   Flash cards (self-graded) reach 2, picking from a list reaches 3, typing reaches 5. */
+function markRight(s,cap){const r=state.p[s]; r.right++; if(r.lv===0) r.lv=Math.min(cap,2); else if(r.lv<cap) r.lv++; save();}
+function markMiss(s){const r=state.p[s]; r.miss++; r.lv=Math.max(1,r.lv-2); save();}
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function rand(a){return a[Math.floor(Math.random()*a.length)];}
+function fmtTime(sec){sec=Math.max(0,Math.round(sec));const m=Math.floor(sec/60),s=sec%60;return m+":"+(s<10?"0":"")+s;}
+function counts(){const c=[0,0,0,0,0,0];ELEMENTS.forEach(e=>{c[state.p[e.s].lv]++;});return c;}
+/* Weaker elements are more likely to be picked. */
+function pickWeighted(n){
+  const pool=ELEMENTS.map(e=>({e:e,w:Math.pow(6-state.p[e.s].lv,2)}));
+  const out=[];
+  while(out.length<n&&pool.length){
+    let total=0; pool.forEach(x=>{total+=x.w;});
+    let r=Math.random()*total, i=0;
+    for(;i<pool.length-1;i++){ r-=pool[i].w; if(r<0) break; }
+    out.push(pool[i].e); pool.splice(i,1);
+  }
+  return out;
+}
+function distractors(e,n){
+  const out=shuffle((CONFUSE[e.s]||[]).map(s=>BY[s])).slice(0,n);
+  const rest=shuffle(ELEMENTS.filter(x=>x!==e&&out.indexOf(x)<0));
+  while(out.length<n) out.push(rest.shift());
+  return out;
+}
+function screen(html){ screenId++; if(stopScreen){stopScreen();stopScreen=null;} app.innerHTML=html; window.scrollTo(0,0); }
+function later(fn,ms){ const id=screenId; setTimeout(()=>{ if(id===screenId) fn(); },ms); }
+function topbar(title){return '<div class="topbar"><button class="back" data-home>&lsaquo; Home</button><div class="title">'+esc(title)+'</div><div class="spacer"></div></div>';}
+document.addEventListener("click",ev=>{ if(ev.target.closest("[data-home]")) home(); });
+
+function progressBar(){
+  const c=counts(); let segs="", leg="";
+  for(let l=5;l>=0;l--){ if(c[l]){ segs+='<span style="flex:'+c[l]+';background:var(--l'+l+')"></span>'; leg+='<span><i style="background:var(--l'+l+')"></i>'+LEVELS[l]+' '+c[l]+'</span>'; } }
+  return '<div class="pbar" aria-hidden="true">'+segs+'</div><div class="legend">'+leg+'</div>';
+}
+function pips(lv){let h='<i class="pips" aria-hidden="true">';for(let k=1;k<=5;k++)h+='<em class="'+(k<=lv?'on':'')+'"></em>';return h+'</i>';}
+function chips(res){return '<div class="chips">'+Object.keys(res).map(s=>'<span class="chip '+(res[s]?'ok':'no')+'"><b>'+s+'</b> '+BY[s].n+'</span>').join("")+'</div>';}
+function tilesList(list,showMiss){return '<div class="chips">'+list.map(e=>'<span class="chip"><b>'+e.s+'</b> '+e.n+(showMiss?' <span class="muted">(missed '+state.p[e.s].miss+')</span>':'')+'</span>').join("")+'</div>';}
+
+/* ---------- home ---------- */
+function home(){
+  const c=counts();
+  let tip;
+  if(c[0]>=13) tip="New here? Start with Flash Cards, then try a Drill.";
+  else if(c[0]+c[1]+c[2]>0) tip="Drill brings back the ones you miss most. A few short rounds each day work better than one long one.";
+  else tip="You know these well. Take the Practice Quiz to prove it.";
+  screen(`
+   <div class="hero"><div class="etile big logo-tile"><small>79</small><b>Au</b><span>Gold</span></div>
+    <div><h1>Element Match</h1><div class="muted">Learn 25 elements and their symbols</div></div></div>
+   <div class="card"><div class="row-between"><b>Your progress</b><span class="muted small">${c[5]} of 25 mastered</span></div>${progressBar()}</div>
+   <div class="menu">
+    <button data-go="learn"><b>Flash Cards</b><span>See one side, think of the other, then flip.</span></button>
+    <button data-go="drill"><b>Drill</b><span>Type the symbol from memory. Missed ones come back.</span></button>
+    <button data-go="match"><b>Match</b><span>Race the clock through all 25 pairs.</span></button>
+    <button data-go="quiz"><b>Practice Quiz</b><span>All 25, no hints, scored at the end.</span></button>
+    <button data-go="chart"><b>My Chart</b><span>See what you know and read the memory hints.</span></button>
+   </div>
+   <p class="tip">${tip}</p>
+   <p class="foot">Progress is saved in this browser on this device.</p>`);
+  const go={learn:learn,drill:drill,match:matchIntro,quiz:quizIntro,chart:chart};
+  app.querySelectorAll("[data-go]").forEach(b=>{b.onclick=()=>go[b.dataset.go]();});
+}
+
+/* ---------- flash cards ---------- */
+function learn(){
+  const items=pickWeighted(10).map(e=>({e:e,front:Math.random()<0.5?"name":"sym",tries:0}));
+  const first={}; let cur=null, flipped=false;
+  function next(){ if(!items.length) return done(); cur=items.shift(); cur.tries++; flipped=false; draw(); }
+  function draw(){
+    const e=cur.e, lv=state.p[e.s].lv;
+    const ask=cur.front==="name"?"What is the symbol for this element?":"What element has this symbol?";
+    const face=cur.front==="name"?`<div class="fc-name">${e.n}</div>`:`<div class="fc-sym">${e.s}</div>`;
+    const back=`<div class="etile big lv${lv}" style="margin:12px 0 4px"><b>${e.s}</b><span>${e.n}</span></div><p class="hint">${esc(e.hint)}</p>`;
+    screen(`${topbar("Flash Cards")}
+      <div class="muted center small" style="margin-bottom:8px">${items.length+1} left in this round</div>
+      <div class="card fc"><div class="muted">${ask}</div>${flipped?back:face}</div>
+      ${flipped?`<div class="two"><button class="btn bad" id="no">Not yet</button><button class="btn good" id="yes">I knew it</button></div>`:`<button class="btn primary wide" id="flip">Flip</button>`}`);
+    if(flipped){ $("#yes").onclick=()=>grade(true); $("#no").onclick=()=>grade(false); }
+    else { const f=$("#flip"); f.onclick=()=>{flipped=true;draw();}; f.focus(); }
+  }
+  function grade(ok){
+    const s=cur.e.s;
+    if(!(s in first)){ first[s]=ok; if(ok) markRight(s,2); else markMiss(s); }
+    if(!ok&&cur.tries<3) items.splice(Math.min(3,items.length),0,cur);
+    next();
+  }
+  function done(){
+    const keys=Object.keys(first), k=keys.filter(s=>first[s]).length;
+    screen(`${topbar("Flash Cards")}<div class="card center"><h2>Round done</h2><p>You knew <b>${k} of ${keys.length}</b> on the first look.</p>${chips(first)}</div>
+      <div class="two"><button class="btn" data-home>Home</button><button class="btn primary" id="again">Another round</button></div>`);
+    const a=$("#again"); a.onclick=learn; a.focus();
+  }
+  next();
+}
+
+/* ---------- drill ---------- */
+function drill(){
+  const items=pickWeighted(10).map(e=>({e:e,kind:Math.random()<(state.p[e.s].lv>=2?0.85:0.4)?"type":"pick",tries:0}));
+  const first={}; let cur=null;
+  function next(){ if(!items.length) return done(); cur=items.shift(); cur.tries++; if(cur.kind==="type") drawType(); else drawPick(); }
+  function head(){ return topbar("Drill")+`<div class="muted center small" style="margin-bottom:8px">${items.length+1} left in this round</div>`; }
+  /* A missed one comes back two questions later, and must be typed. */
+  function requeue(){ if(cur.tries<3){ cur.kind="type"; items.splice(Math.min(2,items.length),0,cur); } }
+  function showNext(html,cls){
+    const fb=$("#fb"); fb.className="fb "+cls; fb.innerHTML=html+`<p class="hint">${esc(cur.e.hint)}</p>`;
+    $("#nx").innerHTML=`<button class="btn primary wide" id="next">${items.length?"Next":"Finish round"}</button>`;
+    const b=$("#next"), shownAt=Date.now();
+    b.onclick=()=>{ if(Date.now()-shownAt<250) return; next(); };
+    b.focus();
+  }
+  function drawType(){
+    const e=cur.e;
+    screen(head()+`<div class="card q">
+      <div class="muted">What is the symbol for</div>
+      <div class="q-name">${e.n}</div>
+      <form id="f" class="ansrow" autocomplete="off">
+        <input id="ans" type="text" maxlength="3" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Symbol for ${e.n}">
+        <button class="btn primary" id="chk" type="submit">Check</button>
+      </form>
+      <button class="linkbtn" id="idk" type="button">I don't know. Show me.</button>
+      <div id="fb" class="fb" aria-live="polite"></div></div><div id="nx"></div>`);
+    const input=$("#ans"); input.focus();
+    $("#f").onsubmit=ev=>{ ev.preventDefault(); if(input.readOnly) return; const v=input.value.replace(/\s+/g,""); if(!v){input.focus();return;} answer(v); };
+    $("#idk").onclick=()=>answer("");
+  }
+  function answer(v){
+    const e=cur.e, s=e.s, input=$("#ans");
+    input.readOnly=true; input.blur(); $("#chk").style.display="none"; $("#idk").style.display="none";
+    if(v===s){
+      if(!(s in first)) first[s]=true;
+      markRight(s,5); input.classList.add("ok");
+      showNext(`<b>Right!</b> ${e.n} is <span class="sym">${s}</span>.`,"ok");
+    } else if(v&&v.toLowerCase()===s.toLowerCase()){
+      if(!(s in first)) first[s]=false;
+      input.classList.add("almost"); requeue();
+      showNext(`<b>Almost.</b> The letters are right, but write it <span class="sym">${s}</span>: ${s.length>1?"capital first letter, small second letter":"a capital letter"}. It will come back.`,"almost");
+    } else {
+      if(!(s in first)) first[s]=false;
+      markMiss(s); input.classList.add("no"); requeue();
+      let msg=v?`<b>Not quite.</b> You wrote <span class="sym">${esc(v)}</span>. `:"";
+      const other=v?ELEMENTS.find(x=>x.s.toLowerCase()===v.toLowerCase()):null;
+      if(other) msg+=`(${other.s} is ${other.n.toLowerCase()}.) `;
+      msg+=`${e.n} is <span class="sym">${s}</span>.`;
+      showNext(msg,"no");
+    }
+  }
+  function drawPick(){
+    const e=cur.e, opts=shuffle([e].concat(distractors(e,3)));
+    screen(head()+`<div class="card q">
+      <div class="muted">Which element has the symbol</div>
+      <div class="q-sym">${e.s}</div>
+      <div class="choices">${opts.map(o=>`<button class="choice" data-s="${o.s}">${o.n}</button>`).join("")}</div>
+      <div id="fb" class="fb" aria-live="polite"></div></div><div id="nx"></div>`);
+    app.querySelectorAll(".choice").forEach(b=>{ b.onclick=()=>{
+      const ok=b.dataset.s===e.s;
+      app.querySelectorAll(".choice").forEach(x=>{ x.disabled=true; if(x.dataset.s===e.s) x.classList.add("ok"); });
+      if(!(e.s in first)) first[e.s]=ok;
+      if(ok){ markRight(e.s,3); showNext(`<b>Right!</b> <span class="sym">${e.s}</span> is ${e.n.toLowerCase()}.`,"ok"); }
+      else { b.classList.add("no"); markMiss(e.s); requeue(); showNext(`<b>Not quite.</b> <span class="sym">${e.s}</span> is ${e.n.toLowerCase()}. ${BY[b.dataset.s].n} is <span class="sym">${b.dataset.s}</span>.`,"no"); }
+    }; });
+  }
+  function done(){
+    const keys=Object.keys(first), k=keys.filter(s=>first[s]).length;
+    screen(`${topbar("Drill")}<div class="card center"><h2>Round done</h2><p><b>${k} of ${keys.length}</b> right on the first try.</p>${chips(first)}</div>
+      <div class="two"><button class="btn" data-home>Home</button><button class="btn primary" id="again">Another round</button></div>`);
+    const a=$("#again"); a.onclick=drill; a.focus();
+  }
+  next();
+}
+
+/* ---------- match ---------- */
+function matchIntro(){
+  const best=state.bestMatch;
+  screen(topbar("Match")+`<div class="card">
+    <p>Tap a name, then tap its symbol. (Symbol first works too.) Each time you match a pair, a new one takes its place, until all 25 are done.</p>
+    <p>The board always shows extra symbols, so picking the leftover won't work.</p>
+    <p>Each wrong match adds <b>5 seconds</b> to your time.</p>
+    <p class="muted">${best!=null?`Your best time: <b>${fmtTime(best)}</b>`:"No best time yet."}</p></div>
+    <button class="btn primary wide" id="go">Start</button>`);
+  const g=$("#go"); g.onclick=matchPlay; g.focus();
+}
+function matchPlay(){
+  const order=shuffle(ELEMENTS.slice()), NS=5, SS=8;
+  const names=order.slice(0,NS); let nN=NS;
+  const syms=shuffle(order.slice(0,SS)); let nS=SS;
+  const matched=new Set(), missed=new Set();
+  let mistakes=0, sel=null, busy=false;
+  const t0=Date.now();
+  const elapsed=()=>(Date.now()-t0)/1000+mistakes*5;
+  screen(topbar("Match")+`<div class="stats"><span>Time <b id="tm">0:00</b></span><span>Mistakes <b id="mk">0</b></span><span>Left <b id="lf">25</b></span><span class="pen" id="pen">+5 s</span></div><div class="board" id="board"></div>`);
+  const tm=$("#tm"), mk=$("#mk"), lf=$("#lf"), pen=$("#pen"), board=$("#board");
+  const iv=setInterval(()=>{tm.textContent=fmtTime(Math.floor(elapsed()));},250);
+  stopScreen=()=>clearInterval(iv);
+  function draw(){
+    board.innerHTML='<div class="ncol">'+names.map((e,i)=>e?`<button class="mn${sel&&sel.side==="n"&&sel.i===i?" sel":""}" data-n="${i}">${e.n}</button>`:'<span class="mn empty"></span>').join("")+'</div>'
+      +'<div class="scol">'+syms.map((e,i)=>e?`<button class="ms${sel&&sel.side==="s"&&sel.i===i?" sel":""}" data-s="${i}">${e.s}</button>`:'<span class="ms empty"></span>').join("")+'</div>';
+  }
+  /* Once every real symbol is out, freed spots get an already-matched look-alike. */
+  function decoy(){
+    const onBoard=new Set(syms.filter(Boolean).map(x=>x.s));
+    const ok=x=>matched.has(x.s)&&!onBoard.has(x.s);
+    const pref=[];
+    names.forEach(n=>{ if(n)(CONFUSE[n.s]||[]).forEach(s=>{const x=BY[s]; if(ok(x)&&pref.indexOf(x)<0) pref.push(x);}); });
+    if(pref.length) return rand(pref);
+    const rest=ELEMENTS.filter(ok);
+    return rest.length?rand(rest):null;
+  }
+  board.onclick=ev=>{
+    if(busy) return;
+    const b=ev.target.closest("button"); if(!b) return;
+    const side=b.dataset.n!==undefined?"n":"s", i=Number(side==="n"?b.dataset.n:b.dataset.s);
+    if(!sel||sel.side===side){ sel=(sel&&sel.side===side&&sel.i===i)?null:{side:side,i:i}; draw(); return; }
+    const firstSide=sel.side, ni=side==="n"?i:sel.i, si=side==="s"?i:sel.i; sel=null;
+    const a=names[ni], z=syms[si];
+    const nb=board.querySelector(`[data-n="${ni}"]`), sb=board.querySelector(`[data-s="${si}"]`);
+    nb.classList.remove("sel"); sb.classList.remove("sel");
+    busy=true;
+    if(a===z){
+      if(!missed.has(a.s)) markRight(a.s,3);
+      matched.add(a.s); nb.classList.add("ok"); sb.classList.add("ok");
+      lf.textContent=25-matched.size;
+      later(()=>{
+        busy=false;
+        names[ni]=nN<order.length?order[nN++]:null;
+        syms[si]=nS<order.length?order[nS++]:decoy();
+        if(matched.size===25) finish(); else draw();
+      },280);
+    } else {
+      mistakes++; mk.textContent=mistakes;
+      let blame=a;
+      if(firstSide==="s"&&!matched.has(z.s)) blame=z;
+      if(!missed.has(blame.s)){ missed.add(blame.s); markMiss(blame.s); }
+      nb.classList.add("no"); sb.classList.add("no");
+      pen.classList.remove("show"); void pen.offsetWidth; pen.classList.add("show");
+      tm.textContent=fmtTime(Math.floor(elapsed()));
+      later(()=>{busy=false; draw();},450);
+    }
+  };
+  function finish(){
+    clearInterval(iv); stopScreen=null;
+    const t=elapsed(), prev=state.bestMatch, isBest=prev==null||t<prev;
+    if(isBest){ state.bestMatch=t; save(); }
+    const miss=Array.from(missed).map(s=>BY[s]);
+    screen(topbar("Match")+`<div class="card center"><h2>All 25 matched!</h2>
+      <div class="bigtime">${fmtTime(t)}</div>
+      <p>${mistakes} mistake${mistakes===1?"":"s"}${mistakes?` (that added ${mistakes*5} seconds)`:""}</p>
+      <p><b>${isBest?(prev==null?"Your first best time. Now try to beat it.":`New best time! Your old best was ${fmtTime(prev)}.`):`Your best time is ${fmtTime(prev)}.`}</b></p>
+      ${miss.length?`<p class="muted">Ones to work on:</p>${tilesList(miss)}`:"<p>No mistakes at all.</p>"}</div>
+      <div class="two"><button class="btn" data-home>Home</button><button class="btn primary" id="again">Play again</button></div>`);
+    const a=$("#again"); a.onclick=matchPlay; a.focus();
+  }
+  draw();
+}
+
+/* ---------- practice quiz ---------- */
+function quizIntro(){
+  const b=state.bestQuiz;
+  screen(topbar("Practice Quiz")+`<div class="card"><p>All 25 elements, one at a time. Pick each answer from the full list. You won't see right or wrong until the end, just like a real quiz.</p></div>
+   <button class="btn primary wide big2" id="ns"><b>Names to symbols</b><span>See a name, pick its symbol.${b.ns!=null?` Best: ${b.ns} of 25`:""}</span></button>
+   <button class="btn primary wide big2" id="sn"><b>Symbols to names</b><span>See a symbol, pick its name.${b.sn!=null?` Best: ${b.sn} of 25`:""}</span></button>`);
+  $("#ns").onclick=()=>quizPlay("ns"); $("#sn").onclick=()=>quizPlay("sn");
+}
+function quizPlay(dir){
+  const order=shuffle(ELEMENTS.slice());
+  const key=dir==="ns"?"s":"n";
+  const bank=ELEMENTS.slice().sort((x,y)=>x[key]<y[key]?-1:x[key]>y[key]?1:0);
+  const picks=[], t0=Date.now(); let locked=false;
+  function draw(){
+    locked=false;
+    const i=picks.length, e=order[i];
+    screen(topbar("Practice Quiz")+`<div class="row-between small muted" style="margin-bottom:6px"><span>Question ${i+1} of 25</span>${i?'<button class="linkbtn" id="undo">&lsaquo; Change last answer</button>':''}</div>
+      <div class="card q qcompact"><div class="muted">${dir==="ns"?"Pick the symbol for":"Pick the name for"}</div><div class="${dir==="ns"?"q-name":"q-sym"}">${dir==="ns"?e.n:e.s}</div></div>
+      <div class="bank ${dir}">${bank.map(x=>`<button class="bk" data-s="${x.s}">${dir==="ns"?x.s:x.n}</button>`).join("")}</div>`);
+    app.querySelector(".bank").onclick=ev=>{
+      const b=ev.target.closest(".bk"); if(!b||locked) return; locked=true;
+      b.classList.add("sel"); picks.push(BY[b.dataset.s]);
+      later(()=>{ if(picks.length===order.length) finish(); else draw(); },150);
+    };
+    const u=$("#undo"); if(u) u.onclick=()=>{ if(locked) return; picks.pop(); draw(); };
+  }
+  function finish(){
+    const secs=(Date.now()-t0)/1000; let score=0; const wrong=[];
+    order.forEach((e,k)=>{ const p=picks[k]; if(p===e){score++; markRight(e.s,3);} else { markMiss(e.s); wrong.push({e:e,p:p}); } });
+    const prev=state.bestQuiz[dir], isBest=prev==null||score>prev;
+    if(isBest){ state.bestQuiz[dir]=score; save(); }
+    const items=wrong.map(w=>dir==="ns"
+      ?`<li><b>${w.e.n}</b>: you picked <span class="sym">${w.p.s}</span> (${w.p.n.toLowerCase()}). The answer is <span class="sym">${w.e.s}</span>.<p class="hint">${esc(w.e.hint)}</p></li>`
+      :`<li><b>${w.e.s}</b>: you picked ${w.p.n} (<span class="sym">${w.p.s}</span>). The answer is <b>${w.e.n}</b>.<p class="hint">${esc(w.e.hint)}</p></li>`).join("");
+    const bestLine=prev==null?"":(isBest?` &middot; New best score! Old best: ${prev}`:` &middot; Best: ${prev} of 25`);
+    screen(topbar("Practice Quiz")+`<div class="card center"><h2>${score} out of 25</h2><p class="muted">Time ${fmtTime(secs)}${bestLine}</p>${score===25?"<p><b>A perfect score.</b></p>":""}</div>
+      ${wrong.length?`<div class="card"><b>Fix these:</b><ul class="wrong">${items}</ul></div>`:""}
+      <div class="two"><button class="btn" data-home>Home</button><button class="btn primary" id="again">Try again</button></div>`);
+    $("#again").onclick=()=>quizPlay(dir);
+  }
+  draw();
+}
+
+/* ---------- chart ---------- */
+function chart(){
+  const c=counts();
+  const most=ELEMENTS.filter(e=>state.p[e.s].miss>0).sort((a,b)=>state.p[b.s].miss-state.p[a.s].miss).slice(0,6);
+  screen(topbar("My Chart")+`<div class="card"><div class="row-between"><b>${c[5]} of 25 mastered</b><span class="muted small">Tap a square for its hint</span></div>${progressBar()}</div>
+    <div class="grid25">${ELEMENTS.map(e=>{const r=state.p[e.s];return `<button class="etile lv${r.lv}" data-s="${e.s}" aria-label="${e.n}, ${e.s}: ${LEVELS[r.lv]}"><b>${e.s}</b><span>${e.n}</span>${pips(r.lv)}</button>`;}).join("")}</div>
+    <div class="card" id="detail"><p class="muted" style="margin:0">Each square is colored by how well you know it. Only typing the symbol correctly in a Drill can move a square up to Solid and Mastered.</p></div>
+    ${most.length?`<div class="card"><b>Missed most often</b>${tilesList(most,true)}</div>`:""}
+    <button class="linkbtn danger" id="reset">Erase all progress</button>`);
+  const grid=app.querySelector(".grid25"), det=$("#detail");
+  grid.onclick=ev=>{
+    const b=ev.target.closest(".etile"); if(!b) return;
+    grid.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel")); b.classList.add("sel");
+    const e=BY[b.dataset.s], r=state.p[e.s];
+    det.innerHTML=`<div class="detail"><div class="etile big lv${r.lv}"><b>${e.s}</b><span>${e.n}</span></div><div><b>${e.n} = ${e.s}</b><div class="muted small">${LEVELS[r.lv]} &middot; right ${r.right} &middot; missed ${r.miss}</div><p class="hint">${esc(e.hint)}</p></div></div>`;
+  };
+  $("#reset").onclick=()=>{ if(confirm("Erase all progress and best times on this device?")){ state=blank(); save(); chart(); } };
+}
+
+home();
+})();
+</script>
+</body>
+</html>
