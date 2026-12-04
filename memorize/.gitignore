@@ -1,0 +1,6 @@
+# Progress backups and stored-data downloads hold a student's name and scores.
+# Never commit them to this repository.
+memorization-progress-*.json
+memorization-stored-data-*.txt
+# Folder settings files made by macOS Finder.
+.DS_Store
