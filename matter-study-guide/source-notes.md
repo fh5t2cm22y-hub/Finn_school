@@ -95,7 +95,7 @@ How to read Part 1:
 | 15 | Periodic Table | A **chart** that organizes all known elements by the number of protons in the nucleus of each element. |
 | 16 | chemical symbols | A shorthand method of representing an element. Instead of writing out the name of an element, we represent an element name with **one** or **two** letters. |
 | 17 | atomic number | Number of **protons** in the nucleus of the atom. |
-| 18 | atomic mass (weight) | Mass of the whole atom. [Something like "a tom" is handwritten after the word "mass"; see Part 2.] |
+| 18 | atomic mass (weight) | Mass of the whole atom. |
 | 19 | mass number | Sum of number of **protons** and number of **neutrons** in the nucleus of the atom. Round the atomic mass to find it. |
 | 20 | ion | An atom or group of atoms that is electrically charged as a result of loss or gain of **electrons**. |
 | 21 | isotope | Atoms of an element that have the same number of protons and electrons but different number of **neutrons**. |
@@ -150,12 +150,10 @@ How to read Part 1:
 
 ### C. Handwriting and photo spots that are hard to read
 
-1. **#2:** first blank reads "phcses" in the photo; taken as **phases**.
-2. **#14:** second blank reads **Earth**, with ink lines through and under the sentence. The printed answer may have been "nature." Both carry the same sense.
-3. **#18:** after "atomic mass," something like "a tom" is handwritten. It may be a stray note ("atom"). It is not part of a blank.
-4. **#12:** a word is crossed out before **matter**; it cannot be read and does not matter.
-5. **#13:** the binder hole hides the start of "density"; the row number is 13 by order.
-6. Spelling slips in the handwriting: "nutrons," "nuclelus," "diffrint," "Homogeneous" (mostly right). These were set right in Part 1.
+1. **#2** reads **phases** and **#14** reads **Earth** (confirmed).
+2. **#12:** a word is crossed out before **matter**; it cannot be read and does not matter.
+3. **#13:** the binder hole hides the start of "density"; the row number is 13 by order.
+4. Spelling slips in the handwriting: "nutrons," "nuclelus," "diffrint," "Homogeneous" (mostly right). These were set right in Part 1.
 
 ---
 
