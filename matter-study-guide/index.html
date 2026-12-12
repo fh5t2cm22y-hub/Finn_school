@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matter and Atoms Study Guide</title>
+<meta name="theme-color" content="#2457c5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%23e2eafb'/><circle cx='32' cy='32' r='9' fill='%232457c5'/><ellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%231b2433' stroke-width='3'/><ellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%231b2433' stroke-width='3' transform='rotate(60 32 32)'/><ellipse cx='32' cy='32' rx='26' ry='10' fill='none' stroke='%231b2433' stroke-width='3' transform='rotate(-60 32 32)'/></svg>">
+<style>
+:root{
+  --ink:#1b2433;--muted:#5d6779;--bg:#eef2f8;--card:#fff;--line:#d3d9e4;
+  --blue:#2457c5;--blue-soft:#e2eafb;
+  --green:#1d7f46;--green-soft:#d9f2e2;
+  --red:#b93a2c;--red-soft:#fbe1dd;
+  --amber:#8f5300;--amber-soft:#fcefd5;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus{outline:none}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1{font-size:28px;margin:0 0 2px;line-height:1.15}
+h2{font-size:23px;margin:4px 0 8px}
+h3{font-size:19px;margin:18px 0 6px}
+p{margin:8px 0}
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px 40px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.center{text-align:center}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;min-height:44px}
+.topbar .title{font-weight:700;font-size:18px;text-align:center}
+.back{background:none;border:none;color:var(--blue);font-weight:600;font-size:16px;padding:10px 6px 10px 0;width:80px;text-align:left}
+.spacer{width:80px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.hero{display:flex;align-items:center;gap:14px;margin:6px 0 16px}
+.hero svg{width:76px;height:76px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 18px;font-weight:600;min-height:50px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.good{background:var(--green);border-color:var(--green);color:#fff}
+.btn.bad{color:var(--red);border-color:var(--red)}
+.wide{display:flex;width:100%;margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.linkbtn{background:none;border:none;color:var(--blue);font-weight:600;padding:10px 4px;font-size:15px}
+.linkbtn.danger{color:var(--red);display:block;margin:18px auto 0}
+.menu{display:grid;gap:10px}
+.menu button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;gap:2px}
+.menu b{font-size:19px}
+.menu span{color:var(--muted);font-size:15px}
+@media(min-width:620px){.menu{grid-template-columns:1fr 1fr}}
+.tip{color:var(--muted);font-size:15px;margin-top:14px}
+.foot{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
+/* study sheet */
+.sheet dl{margin:0}
+.sheet dt{font-weight:700;margin-top:12px}
+.sheet dd{margin:2px 0 0 0}
+.src{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-top:4px}
+.both{border-left:3px solid var(--blue-soft);padding-left:10px}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0}
+.tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tbl th{background:#f4f6fa}
+.diagram{display:block;width:100%;max-width:440px;margin:6px auto}
+.note{background:var(--amber-soft);border-radius:10px;padding:10px 12px;font-size:15px}
+/* cards and questions */
+.fc{text-align:center;min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.fc-term{font-size:34px;font-weight:700;margin:16px 0}
+.fc-back{text-align:left;max-width:560px}
+.fc-back .both{margin-top:10px}
+.qtext{font-size:20px;line-height:1.5;margin:6px 0 4px}
+.qtext .gap{display:inline-block;min-width:90px;border-bottom:2px solid var(--ink);margin:0 2px}
+.qtext .given{font-weight:600}
+.word{font-weight:700;color:var(--blue)}
+.ansrow{display:flex;gap:10px;margin:14px 0 4px}
+#ans{flex:1;font:inherit;font-size:22px;font-weight:600;min-width:0;padding:8px 10px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+#ans:focus{outline:none;border-color:var(--blue)}
+#ans.ok{border-color:var(--green);background:var(--green-soft)}
+#ans.no{border-color:var(--red);background:var(--red-soft)}
+#ans.almost{border-color:var(--amber);background:var(--amber-soft)}
+.fb{margin-top:10px;border-radius:10px;padding:0 12px;text-align:left}
+.fb.ok,.fb.no,.fb.almost{padding:10px 12px}
+.fb.ok{background:var(--green-soft)}
+.fb.no{background:var(--red-soft)}
+.fb.almost{background:var(--amber-soft)}
+.choices{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+.choices.short{grid-template-columns:1fr 1fr}
+.choice{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:54px;font-weight:600;font-size:17px;padding:10px 12px;text-align:left}
+.choices.short .choice{text-align:center}
+.choice.ok{border-color:var(--green);background:var(--green-soft)}
+.choice.no{border-color:var(--red);background:var(--red-soft)}
+.choice:disabled{cursor:default;color:var(--ink)}
+.wrong{padding-left:20px;margin:8px 0 0}
+.wrong li{margin-bottom:10px}
+.score{font-size:46px;font-weight:700;margin:4px 0}
+@media(max-width:360px){.wrap{padding-left:10px;padding-right:10px}.fc-term{font-size:28px}.qtext{font-size:18px}}
+@media print{
+  body{background:#fff;font-size:12pt}
+  .wrap{max-width:none;padding:0}
+  .noprint,.topbar{display:none!important}
+  .card{border:none;padding:0;margin:0 0 10pt;break-inside:auto}
+  .sheet dt{break-after:avoid}
+  .sheet dd{break-inside:avoid}
+  h2{break-after:avoid;margin-top:14pt}
+  .tbl,.diagram{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"><noscript>This study guide needs JavaScript turned on.</noscript></main>
+<script>
+(function(){
+"use strict";
+
+/* ---------- content, copied from the class handouts ----------
+   v = wording on the "Matter Vocabulary" fill-in sheet (workbook pages 68-69 and the page after)
+   r = wording on the review sheet (the numbered page and the two term tables), only where it differs
+   Handwritten answers on the fill-in sheet are used as given. */
+const VOCAB="Vocabulary sheet", REVIEW="Review sheet";
+const SECTIONS=[
+  {id:"atom",  name:"The atom and its parts"},
+  {id:"nums",  name:"Atomic number, mass, isotopes, and ions"},
+  {id:"matter",name:"Matter and elements"},
+  {id:"comb",  name:"Molecules, compounds, mixtures, and bonds"}
+];
+const TERMS=[
+  {id:"atom",sec:"atom",t:"Atom",v:"An extremely small particle that is the basic unit of matter and is composed mainly of protons, neutrons, and electrons.",r:"An extremely small particle that is the basic unit of matter"},
+  {id:"subatomic",sec:"atom",t:"Subatomic particles",v:"Particles smaller than an atom. They include protons, neutron, and electrons."},
+  {id:"proton",sec:"atom",t:"Proton",v:"A particle with a positive charge that is found in the nucleus of an atom."},
+  {id:"neutron",sec:"atom",t:"Neutron",v:"A particle without a charge that is found in the nucleus of an atom."},
+  {id:"electrons",sec:"atom",t:"Electrons",v:"Negatively charged particles that are the lightest of the three main particles found in an atom and that form a cloud around the atom's nucleus."},
+  {id:"cloud",sec:"atom",t:"Electron cloud",v:"Area around the nucleus that contains the electrons."},
+  {id:"nucleus",sec:"atom",t:"Nucleus",v:"The extremely dense central core of an atom. Almost the entire mass of the atom is concentrated in the nucleus, which occupies only a tiny fraction of the atom's volume. The nucleus of an atom consists of protons and neutrons."},
+  {id:"shell",sec:"atom",t:"Electron shell",v:"Region of space in the electron cloud that has electrons with about the same energy and are about the same distance from the nucleus."},
+  {id:"subshell",sec:"atom",t:"Electron subshell",v:"Region of space within a shell that contains electrons with the same energy."},
+  {id:"valence",sec:"atom",t:"Valence electrons",r:"The electrons in the outermost shell of an atom"},
+  {id:"octet",sec:"atom",t:"Octet rule",r:"If an atom does not have 8 electrons in its outer shell, it will gain or lose electrons in an effort to stabilize the atom."},
+
+  {id:"atomicnum",sec:"nums",t:"Atomic number",v:"Number of protons in the nucleus of the atom.",r:"The number of protons in the nucleus and the number of electrons in the electron cloud in a pure element."},
+  {id:"atomicmass",sec:"nums",t:"Atomic mass (weight)",v:"Mass of the whole atom.",r:"The weight of the entire atom"},
+  {id:"massnum",sec:"nums",t:"Mass number",v:"Sum of number of protons and number of neutrons in the nucleus of the atom. Round the atomic mass to find it.",r:"Atomic mass rounded to the nearest whole number"},
+  {id:"isotope",sec:"nums",t:"Isotope",v:"Atoms of an element that have the same number of protons and electrons but different number of neutrons.",r:"Atoms with different numbers of neutrons. Isotopes have the same chemical features of the element but affect the atom's mass."},
+  {id:"ion",sec:"nums",t:"Ion",v:"An atom or group of atoms that is electrically charged as a result of loss or gain of electrons.",r:"An atom that is electrically charged (positive or negative) as a result of loss or gain of electrons."},
+
+  {id:"matter",sec:"matter",t:"Matter",v:"Anything that has mass and takes up space.",r:"Anything that has mass and volume"},
+  {id:"states",sec:"matter",t:"States of matter",v:"Different phases in which any given type of matter can exist. Four well-known states of matter: solid, liquid, gas, and plasma."},
+  {id:"mass",sec:"matter",t:"Mass",v:"The amount of matter in an object."},
+  {id:"volume",sec:"matter",t:"Volume",v:"The amount of space taken up by matter."},
+  {id:"density",sec:"matter",t:"Density",v:"A physical property of matter that can be found by dividing the mass of a material by its volume."},
+  {id:"element",sec:"matter",t:"Element",v:"Natural or synthetic (man-made) matter that is made up of only one type of atom."},
+  {id:"synthetic",sec:"matter",t:"Synthetic element",v:"Elements that are made in particle accelerators and are not found in Earth – for example technetium and neptunium."},
+  {id:"periodic",sec:"matter",t:"Periodic Table",v:"A chart that organizes all known elements by the number of protons in the nucleus of each element.",r:"A table that organizes all known elements by the number of protons in the nucleus of each element."},
+  {id:"symbols",sec:"matter",t:"Chemical symbols",v:"A shorthand method of representing an element. Instead of writing out the name of an element, we represent an element name with one or two letters."},
+
+  {id:"molecule",sec:"comb",t:"Molecule",v:"A group of two or more atoms that function as a unit because the atoms are tightly bound together. It can be atoms of the same element or atoms of different elements."},
+  {id:"compound",sec:"comb",t:"Compound",v:"A form of matter made by chemically combining two or more different elements.",r:"A form of matter made by chemically combining two or more different atoms."},
+  {id:"formula",sec:"comb",t:"Chemical formula",r:"Notation made up of the names of the elements and the number of elements in a compound"},
+  {id:"mixture",sec:"comb",t:"Mixture",v:"A combination of two or more substances that are not chemically combined and can be separated by physical means."},
+  {id:"solution",sec:"comb",t:"Solution",v:"Homogeneous mixture of 2 or more substances. May exist in any phase."},
+  {id:"ionic",sec:"comb",t:"Ionic bonds",v:"Bond formed when one or more electrons are transferred from one atom to another, forming ions (charged atoms)."},
+  {id:"covalent",sec:"comb",t:"Covalent bond",v:"Bond formed when one or more electron pairs are shared between two atoms."}
+];
+const TBY={}; TERMS.forEach(x=>{TBY[x.id]=x;});
+function wordings(x){ const a=[]; if(x.v) a.push({src:VOCAB,text:x.v}); if(x.r && x.r.replace(/\.$/,"")!==(x.v||"").replace(/\.$/,"")) a.push({src:REVIEW,text:x.r}); return a; }
+
+/* Fill-in sentences. {answer|also accepted} marks a blank. Set 1, 2, 3 follow the vocabulary sheet; "Review" is the review sheet. */
+const FILLS=[
+  {set:1,w:"matter",s:"Anything that has {mass} and takes up {space}."},
+  {set:1,w:"states of matter",s:"Different {phases|phase} in which any given type of matter can exist. Four well-known states of matter: solid, liquid, {gas}, and plasma."},
+  {set:1,w:"atom",s:"An extremely small particle that is the basic unit of matter and is composed mainly of {protons}, {neutrons}, and {electrons}."},
+  {set:1,w:"subatomic particles",s:"Particles {smaller} than an {atom}. They include protons, neutron, and electrons."},
+  {set:1,w:"proton",s:"A particle with a {positive} charge that is found in the {nucleus} of an atom."},
+  {set:1,w:"neutron",s:"A particle {without} a charge that is found in the nucleus of an atom."},
+  {set:1,w:"electrons",s:"{Negatively|negative} charged particles that are the lightest of the three main particles found in an atom and that form a cloud around the atom's {nucleus}."},
+  {set:1,w:"electron cloud",s:"Area around the nucleus that contains the {electrons}."},
+  {set:1,w:"nucleus",s:"The extremely dense central core of an atom. Almost the entire mass of the atom is concentrated in the nucleus, which occupies only a tiny fraction of the atom's volume. The nucleus of an atom consists of {protons} and {neutrons}."},
+  {set:1,w:"element",s:"Natural or synthetic (man-made) matter that is made up of only {one|1} type of atom."},
+  {set:1,w:"volume",s:"The amount of {space} taken up by matter."},
+  {set:1,w:"mass",s:"The amount of {matter} in an object."},
+  {set:1,w:"density",s:"A physical property of matter that can be found by dividing the {mass} of a material by its {volume}."},
+  {set:2,w:"synthetic element",s:"Elements that are {made} in particle accelerators and are not found in {Earth} – for example technetium and neptunium."},
+  {set:2,w:"Periodic Table",s:"A {chart|table} that organizes all known elements by the number of protons in the nucleus of each element."},
+  {set:2,w:"chemical symbols",s:"A shorthand method of representing an element. Instead of writing out the name of an element, we represent an element name with {one|1} or {two|2} letters."},
+  {set:2,w:"atomic number",s:"Number of {protons} in the nucleus of the atom."},
+  {set:2,w:"mass number",s:"Sum of number of {protons} and number of {neutrons} in the nucleus of the atom. Round the atomic mass to find it."},
+  {set:2,w:"ion",s:"An atom or group of atoms that is electrically charged as a result of loss or gain of {electrons}."},
+  {set:2,w:"isotope",s:"Atoms of an element that have the same number of protons and electrons but different number of {neutrons}."},
+  {set:2,w:"molecule",s:"A group of two or more {atoms} that function as a unit because the atoms are tightly bound together. It can be atoms of the {same} element or atoms of {different} elements."},
+  {set:2,w:"compound",s:"A form of matter made by {chemically} combining two or more different {elements}."},
+  {set:2,w:"mixture",s:"A combination of two or more substances that are not chemically combined and can be separated by {physical} means."},
+  {set:2,w:"solution",s:"{Homogeneous} mixture of 2 or more substances. May exist in any phase."},
+  {set:2,w:"chemical formula",s:"Notation made up of the {names} of the elements and number of elements in a compound."},
+  {set:3,w:"ionic bonds",s:"Bond formed when one or more electrons are {transferred} from one atom to another, forming ions (charged atoms)."},
+  {set:3,w:"covalent bond",s:"Bond formed when one or more electron pairs are {shared} between two atoms."},
+  {set:3,w:"valence electrons",s:"The electrons in the {outermost} shell of an atom."},
+  {set:3,w:"octet rule",s:"If an atom does not have {8|eight} electrons in its outer shell, it will gain or lose electrons in an effort to stabilize the atom."},
+  {set:3,w:"electron shells",s:"1st shell = {2|two} electrons. 2nd shell = {8|eight} electrons. 3rd shell = {18|eighteen} electrons. 4th shell = {32|thirty-two|thirty two} electrons."},
+  {set:3,w:"neutrons",s:"Mass Number - Atomic Number = Number of {neutrons} in an atom."},
+  {set:3,w:"the atmosphere",s:"{Nitrogen} makes up most of the Earth's atmosphere."}
+];
+const FILL_SETS=[
+  {id:"1",name:"Set 1",desc:"Matter, the atom and its parts, element, volume, mass, density",pick:f=>f.set===1},
+  {id:"2",name:"Set 2",desc:"Synthetic element through chemical formula",pick:f=>f.set===2},
+  {id:"3",name:"Set 3 and review sheet",desc:"Bonds, valence electrons, octet rule, shells, neutrons, nitrogen",pick:f=>f.set===3},
+  {id:"all",name:"All mixed",desc:"20 blanks from every set",pick:()=>true,max:20}
+];
+
+/* Parts of the atom, from the diagram (question 1 on the review sheet) and the vocabulary sheet. */
+const PARTS=[
+  {letter:"A",name:"Electron",charge:"Negative (−)",where:"In the electron cloud, around the nucleus"},
+  {letter:"B",name:"Neutron",charge:"No charge (neutral)",where:"In the nucleus"},
+  {letter:"C",name:"Proton",charge:"Positive (+)",where:"In the nucleus"},
+  {letter:"D",name:"Nucleus",charge:null,where:"The center of the atom; it holds the protons and neutrons"}
+];
+const CHARGES=["Positive (+)","Negative (−)","No charge (neutral)"];
+
+/* Atoms for "mass number minus atomic number" practice: [atomic number, mass number]. */
+const NEUTRON_PRACTICE=[[4,9],[6,12],[7,14],[8,16],[9,19],[11,23],[12,24],[13,27],[15,31],[16,32],[19,39],[20,40],[26,56],[79,197]];
+
+const KEY="matterStudyGuide.v1";
+const app=document.getElementById("app");
+const $=q=>app.querySelector(q);
+let screenId=0;
+
+/* ---------- saved progress ---------- */
+function blank(){return {cards:{},bestQuiz:null,fillBest:{},quizMiss:{}};}
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&typeof s==="object"){ const b=blank(); return Object.assign(b,s); } }catch(err){} return blank(); }
+let state=load();
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(err){} }
+
+/* ---------- helpers ---------- */
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function rand(a){return a[Math.floor(Math.random()*a.length)];}
+function norm(s){return String(s).toLowerCase().replace(/[‘’]/g,"'").replace(/[.,!?;:]+$/,"").replace(/\s+/g," ").trim();}
+function edits(a,b){ const m=a.length,n=b.length; let prev=[],cur=[]; for(let j=0;j<=n;j++)prev[j]=j; for(let i=1;i<=m;i++){cur=[i];for(let j=1;j<=n;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));}prev=cur;} return prev[n]; }
+/* "ok" = right, "almost" = right word with a spelling slip, "no" = wrong */
+function judge(typed,answers){
+  const t=norm(typed); if(!t) return "no";
+  for(const a of answers){ if(t===norm(a)) return "ok"; }
+  for(const a of answers){ const A=norm(a); if(A.length>=5 && /[a-z]/.test(A) && edits(t,A)<=(A.length>=9?2:1)) return "almost"; }
+  return "no";
+}
+function screen(html){ screenId++; app.innerHTML=html; window.scrollTo(0,0); }
+function topbar(title){return '<div class="topbar"><button class="back" data-home>&lsaquo; Home</button><div class="title">'+esc(title)+'</div><div class="spacer"></div></div>';}
+document.addEventListener("click",ev=>{ if(ev.target.closest("[data-home]")) home(); });
+
+/* ---------- the atom drawing (4 protons, 5 neutrons, 4 electrons, as on the handout) ---------- */
+function atomSVG(mode){
+  const cx=150,cy=130; let s='';
+  s+=`<circle cx="${cx}" cy="${cy}" r="110" fill="none" stroke="#1b2433" stroke-width="1.5"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="72" fill="none" stroke="#1b2433" stroke-width="1.5"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="42" fill="#f4f6fa" stroke="#1b2433" stroke-width="2"/>`;
+  const protons=[[0,-24],[-24,0],[24,0],[0,24]], neutrons=[[-24,-24],[24,-24],[0,0],[-24,24],[24,24]];
+  neutrons.forEach(p=>{ s+=`<circle cx="${cx+p[0]}" cy="${cy+p[1]}" r="11" fill="#fff" stroke="#1b2433" stroke-width="2"/><circle cx="${cx+p[0]}" cy="${cy+p[1]}" r="6" fill="none" stroke="#1b2433" stroke-width="1.5"/>`; });
+  protons.forEach(p=>{ const x=cx+p[0],y=cy+p[1]; s+=`<circle cx="${x}" cy="${y}" r="11" fill="#fff" stroke="#1b2433" stroke-width="2"/><path d="M${x-6} ${y}h12M${x} ${y-6}v12" stroke="#1b2433" stroke-width="2.2"/>`; });
+  [[186,68],[114,192],[72,52],[228,208]].forEach(p=>{ s+=`<circle cx="${p[0]}" cy="${p[1]}" r="10" fill="#fff" stroke="#1b2433" stroke-width="2"/><path d="M${p[0]-5} ${p[1]}h10" stroke="#1b2433" stroke-width="2.2"/>`; });
+  const lab=[{y:62,tx:197,ty:68},{y:100,tx:186,ty:104},{y:136,tx:186,ty:131},{y:192,tx:164,ty:170}];
+  if(mode!=="none"){
+    lab.forEach((L,i)=>{
+      const text=mode==="letters"?PARTS[i].letter:PARTS[i].name.toUpperCase();
+      s+=`<path d="M300 ${L.y}H262L${L.tx} ${L.ty}" fill="none" stroke="#1b2433" stroke-width="1.5"/><circle cx="${L.tx}" cy="${L.ty}" r="2.5" fill="#1b2433"/>`;
+      s+=`<text x="306" y="${L.y+6}" font-size="${mode==="letters"?20:15}" font-weight="700" font-family="system-ui,Arial,sans-serif" fill="#1b2433">${text}</text>`;
+    });
+  }
+  return `<svg class="diagram" viewBox="0 0 ${mode==="none"?300:420} 260" role="img" aria-label="Drawing of an atom with a nucleus of protons and neutrons and electrons on two rings">${s}</svg>`;
+}
+
+/* ---------- home ---------- */
+function home(){
+  const known=TERMS.filter(x=>state.cards[x.id]===true).length;
+  const best=state.bestQuiz;
+  screen(`
+   <div class="hero">${atomSVG("none").replace('class="diagram"','')}
+    <div><h1>Matter and Atoms</h1><div class="muted">Study guide made from the class handouts</div></div></div>
+   <div class="card"><div class="row-between"><b>Your progress</b></div>
+    <p class="small" style="margin:6px 0 0">Flash cards known: <b>${known} of ${TERMS.length}</b><br>Best practice quiz: <b>${best===null?"not taken yet":best+" of 20"}</b></p></div>
+   <div class="menu">
+    <button data-go="sheet"><b>Study Sheet</b><span>Every term and fact on one page. Can be printed.</span></button>
+    <button data-go="cards"><b>Flash Cards</b><span>See the word, say the meaning, then flip.</span></button>
+    <button data-go="fill"><b>Fill in the Blanks</b><span>The vocabulary sheet sentences. Type the missing word.</span></button>
+    <button data-go="diagram"><b>Parts of an Atom</b><span>Name each part of the drawing and give its charge.</span></button>
+    <button data-go="quiz"><b>Practice Quiz</b><span>20 questions from everything, scored at the end.</span></button>
+   </div>
+   <p class="tip">${known<10?"New here? Read the Study Sheet once, then go through the Flash Cards.":"Fill in the Blanks uses the same sentences as the vocabulary sheet. The Practice Quiz mixes everything."}</p>
+   <p class="foot">Progress is saved in this browser on this device. <button class="linkbtn" id="reset" style="font-size:13px;padding:4px">Erase progress</button></p>`);
+  const go={sheet:sheet,cards:cards,fill:fillIntro,diagram:diagram,quiz:quiz};
+  app.querySelectorAll("[data-go]").forEach(b=>{b.onclick=()=>go[b.dataset.go]();});
+  $("#reset").onclick=()=>{ if(confirm("Erase all progress on this device?")){ state=blank(); save(); home(); } };
+}
+
+/* ---------- study sheet ---------- */
+function termHTML(x){
+  const w=wordings(x);
+  if(w.length===1) return `<dt>${esc(x.t)}</dt><dd>${esc(w[0].text)}</dd>`;
+  return `<dt>${esc(x.t)}</dt><dd class="both">${w.map(o=>`<span class="src">${o.src}</span>${esc(o.text)}`).join("")}</dd>`;
+}
+function sheet(){
+  const sec=id=>`<dl>${TERMS.filter(x=>x.sec===id).map(termHTML).join("")}</dl>`;
+  screen(`${topbar("Study Sheet")}
+   <div class="sheet">
+   <div class="card noprint"><div class="row-between"><span class="muted small">Words and answers are as written on the handouts. Where the two handouts word a term differently, both are shown.</span><button class="btn primary" id="print">Print</button></div></div>
+   <div class="card"><h2>Matter and Atoms: Study Guide</h2>
+    <p class="muted small">From the Matter Vocabulary sheet and the review sheet.</p>
+    <h3>1. Name the parts and charges of an atom</h3>
+    ${atomSVG("names")}
+    <table class="tbl"><tr><th>Part</th><th>Charge</th><th>Where it is found</th></tr>
+     ${PARTS.filter(p=>p.charge).map(p=>`<tr><td><b>${p.name}</b></td><td>${p.charge}</td><td>${p.where}</td></tr>`).join("")}
+     <tr><td><b>Nucleus</b></td><td colspan="2">The center of the atom. It consists of protons and neutrons.</td></tr></table>
+    <h3>2. Electron shells</h3>
+    <p>The electrons move in energy shell orbits within the electron cloud.</p>
+    <table class="tbl" style="max-width:320px"><tr><th>Shell</th><th>Electrons</th></tr><tr><td>1st shell</td><td>2</td></tr><tr><td>2nd shell</td><td>8</td></tr><tr><td>3rd shell</td><td>18</td></tr><tr><td>4th shell</td><td>32</td></tr></table>
+    <h3>3. Finding the number of neutrons</h3>
+    <p><b>Mass Number &minus; Atomic Number = Number of neutrons in an atom</b></p>
+    <p class="muted small">Example from the drawing above: 4 protons + 5 neutrons gives a mass number of 9. The atomic number is 4. So 9 &minus; 4 = 5 neutrons.</p>
+    <h3>4. The atmosphere</h3>
+    <p><b>Nitrogen</b> makes up most of the Earth's atmosphere.</p>
+    <h3>5. Bonds</h3>
+    <p><b>Ionic bond:</b> electrons are <u>transferred</u> from one atom to another, forming ions.<br><b>Covalent bond:</b> electron pairs are <u>shared</u> between two atoms.</p>
+   </div>
+   ${SECTIONS.map(S=>`<div class="card"><h2>${S.name}</h2>${sec(S.id)}</div>`).join("")}
+   </div>`);
+  $("#print").onclick=()=>window.print();
+}
+
+/* ---------- flash cards ---------- */
+function cards(){
+  const unknown=TERMS.filter(x=>state.cards[x.id]!==true), knownT=TERMS.filter(x=>state.cards[x.id]===true);
+  const items=shuffle(unknown.slice()).slice(0,10);
+  if(items.length<10) items.push(...shuffle(knownT.slice()).slice(0,10-items.length));
+  const deck=items.map(x=>({x:x,tries:0})); const first={}; let cur=null, flipped=false;
+  function next(){ if(!deck.length) return done(); cur=deck.shift(); cur.tries++; flipped=false; draw(); }
+  function draw(){
+    const x=cur.x, w=wordings(x);
+    const back=`<div class="fc-back">${w.length===1?`<p>${esc(w[0].text)}</p>`:w.map(o=>`<div class="both"><span class="src">${o.src}</span>${esc(o.text)}</div>`).join("")}</div>`;
+    screen(`${topbar("Flash Cards")}
+      <div class="muted center small" style="margin-bottom:8px">${deck.length+1} left in this round</div>
+      <div class="card fc"><div class="muted">What does this word mean?</div><div class="fc-term">${esc(x.t)}</div>${flipped?back:""}</div>
+      ${flipped?`<div class="two"><button class="btn bad" id="no">Not yet</button><button class="btn good" id="yes">I knew it</button></div>`:`<button class="btn primary wide" id="flip">Flip</button>`}`);
+    if(flipped){ $("#yes").onclick=()=>grade(true); $("#no").onclick=()=>grade(false); }
+    else { const f=$("#flip"); f.onclick=()=>{flipped=true;draw();}; f.focus(); }
+  }
+  function grade(ok){
+    const id=cur.x.id;
+    if(!(id in first)){ first[id]=ok; state.cards[id]=ok; save(); }
+    if(!ok&&cur.tries<3) deck.splice(Math.min(3,deck.length),0,cur);
+    next();
+  }
+  function done(){
+    const ids=Object.keys(first), k=ids.filter(i=>first[i]).length, miss=ids.filter(i=>!first[i]);
+    screen(`${topbar("Flash Cards")}<div class="card center"><h2>Round done</h2><p>You knew <b>${k} of ${ids.length}</b> on the first look.</p>
+      ${miss.length?`<p class="small muted">Not yet: ${miss.map(i=>esc(TBY[i].t)).join(", ")}</p>`:""}</div>
+      <div class="two"><button class="btn" data-home>Home</button><button class="btn primary" id="again">Another round</button></div>`);
+    const a=$("#again"); a.onclick=cards; a.focus();
+  }
+  next();
+}
+
+/* ---------- fill in the blanks ---------- */
+function parseFill(f){ const parts=[], blanks=[]; let last=0; f.s.replace(/\{([^}]+)\}/g,(m,inner,idx)=>{ parts.push(f.s.slice(last,idx)); const ans=inner.split("|"); blanks.push(ans); parts.push({b:blanks.length-1}); last=idx+m.length; return m; }); parts.push(f.s.slice(last)); return {parts:parts,blanks:blanks}; }
+function fillIntro(){
+  screen(`${topbar("Fill in the Blanks")}
+    <div class="card"><p style="margin-top:0">These are the sentences from the handouts with one word missing at a time. Type the missing word. Small spelling slips still count, but the right spelling is shown.</p></div>
+    <div class="menu">${FILL_SETS.map(S=>{const b=state.fillBest[S.id];return `<button data-set="${S.id}"><b>${S.name}</b><span>${S.desc}${b?` &middot; best ${b}`:""}</span></button>`;}).join("")}</div>`);
+  app.querySelectorAll("[data-set]").forEach(b=>{ b.onclick=()=>fillPlay(FILL_SETS.find(S=>S.id===b.dataset.set)); });
+}
+function fillPlay(S){
+  let qs=[];
+  FILLS.filter(S.pick).forEach(f=>{ const p=parseFill(f); p.blanks.forEach((ans,i)=>qs.push({f:f,p:p,i:i,ans:ans,tries:0})); });
+  qs=shuffle(qs); if(S.max) qs=qs.slice(0,S.max);
+  const total=qs.length; let right=0, cur=null; const missed=[];
+  function sentence(q,show){
+    return q.p.parts.map(x=>{ if(typeof x==="string") return esc(x); if(x.b===q.i) return show?`<span class="given" style="color:var(--blue)">${esc(q.ans[0])}</span>`:'<span class="gap">&nbsp;</span>'; return `<span class="given">${esc(q.p.blanks[x.b][0])}</span>`; }).join("");
+  }
+  function next(){ if(!qs.length) return done(); cur=qs.shift(); cur.tries++; draw(); }
+  function draw(){
+    screen(`${topbar("Fill in the Blanks")}
+      <div class="muted center small" style="margin-bottom:8px">${qs.length+1} left &middot; ${S.name}</div>
+      <div class="card"><div class="muted small">Word: <span class="word">${esc(cur.f.w)}</span></div>
+       <p class="qtext" id="qt">${sentence(cur,false)}</p>
+       <form id="frm" class="ansrow" autocomplete="off"><input id="ans" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Missing word"><button class="btn primary" type="submit">Check</button></form>
+       <div class="fb" id="fb"></div></div>`);
+    const inp=$("#ans"); inp.focus();
+    $("#frm").onsubmit=ev=>{ ev.preventDefault(); if(inp.readOnly) return; if(!inp.value.trim()) return; check(inp.value); };
+  }
+  function check(v){
+    const res=judge(v,cur.ans), inp=$("#ans"), fb=$("#fb");
+    inp.readOnly=true; inp.classList.add(res); $("#qt").innerHTML=sentence(cur,true);
+    if(res!=="no"){ if(cur.tries===1) right++; }
+    else { if(cur.tries===1) missed.push(cur); if(cur.tries<2) qs.splice(Math.min(3,qs.length),0,cur); }
+    fb.className="fb "+res;
+    fb.innerHTML=(res==="ok"?"<b>Right.</b>":res==="almost"?`<b>Right word.</b> It is spelled <b>${esc(cur.ans[0])}</b>.`:`<b>Not quite.</b> The answer is <b>${esc(cur.ans[0])}</b>.${cur.tries<2?" This one will come back.":""}`)+
+      `<div style="margin-top:10px"><button class="btn primary" id="nx">Next</button></div>`;
+    const nx=$("#nx"); nx.onclick=next; nx.focus();
+  }
+  function done(){
+    const score=right+" of "+total;
+    const prev=state.fillBest[S.id]; const pn=prev?parseInt(prev,10):-1;
+    if(right>pn){ state.fillBest[S.id]=score; save(); }
+    screen(`${topbar("Fill in the Blanks")}<div class="card center"><h2>${S.name} done</h2><div class="score">${right} / ${total}</div><p class="muted">right on the first try</p></div>
+      ${missed.length?`<div class="card"><b>Go over these</b><ol class="wrong">${missed.map(q=>`<li><span class="word">${esc(q.f.w)}</span>: ${sentence(q,true)}</li>`).join("")}</ol></div>`:""}
+      <div class="two"><button class="btn" id="back">Pick a set</button><button class="btn primary" id="again">Again</button></div>`);
+    $("#back").onclick=fillIntro; $("#again").onclick=()=>fillPlay(S);
+  }
+  next();
+}
+
+/* ---------- multiple choice runner (used by the diagram drill and the quiz) ---------- */
+function runChoices(title,qs,onDone){
+  let i=0,right=0; const wrong=[];
+  function draw(){
+    const q=qs[i]; const short=q.opts.every(o=>o.length<=24);
+    screen(`${topbar(title)}
+      <div class="muted center small" style="margin-bottom:8px">Question ${i+1} of ${qs.length}</div>
+      <div class="card">${q.svg||""}<p class="qtext">${q.html||esc(q.ask)}</p>
+       <div class="choices${short?" short":""}">${q.opts.map((o,k)=>`<button class="choice" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+       <div class="fb" id="fb"></div></div>`);
+    app.querySelectorAll(".choice").forEach(b=>{ b.onclick=()=>pick(parseInt(b.dataset.k,10)); });
+  }
+  function pick(k){
+    const q=qs[i], ok=q.opts[k]===q.right, btns=app.querySelectorAll(".choice");
+    btns.forEach(b=>{ b.disabled=true; const o=q.opts[+b.dataset.k]; if(o===q.right) b.classList.add("ok"); else if(+b.dataset.k===k) b.classList.add("no"); });
+    if(ok) right++; else wrong.push(q);
+    const fb=$("#fb"); fb.className="fb "+(ok?"ok":"no");
+    fb.innerHTML=(ok?"<b>Right.</b>":`<b>Not quite.</b> The answer is <b>${esc(q.right)}</b>.`)+(q.why?` <span class="small">${esc(q.why)}</span>`:"")+`<div style="margin-top:10px"><button class="btn primary" id="nx">${i+1<qs.length?"Next":"See score"}</button></div>`;
+    const nx=$("#nx"); nx.onclick=()=>{ i++; if(i<qs.length) draw(); else onDone(right,wrong); }; nx.focus();
+  }
+  draw();
+}
+
+/* ---------- parts of an atom ---------- */
+function diagram(){
+  const names=PARTS.map(p=>p.name), qs=[];
+  shuffle(PARTS.slice()).forEach(p=>{
+    qs.push({svg:atomSVG("letters"),ask:`What is part ${p.letter}?`,opts:shuffle(names.slice()),right:p.name});
+    if(p.charge) qs.push({ask:`What charge does a ${p.name.toLowerCase()} have?`,opts:CHARGES.slice(),right:p.charge});
+  });
+  qs.push({ask:"What is the nucleus made of?",opts:shuffle(["Protons and neutrons","Protons and electrons","Neutrons and electrons","Electrons only"]),right:"Protons and neutrons"});
+  qs.push({ask:"Where are electrons found?",opts:shuffle(["In the electron cloud, around the nucleus","In the nucleus","Between the protons and neutrons","Only in the first shell"]),right:"In the electron cloud, around the nucleus"});
+  runChoices("Parts of an Atom",qs,(right,wrong)=>{
+    screen(`${topbar("Parts of an Atom")}<div class="card center"><h2>Done</h2><div class="score">${right} / ${qs.length}</div></div>
+      <div class="card">${atomSVG("names")}<table class="tbl"><tr><th>Part</th><th>Charge</th></tr>${PARTS.filter(p=>p.charge).map(p=>`<tr><td>${p.name}</td><td>${p.charge}</td></tr>`).join("")}</table></div>
+      <div class="two"><button class="btn" data-home>Home</button><button class="btn primary" id="again">Again</button></div>`);
+    $("#again").onclick=diagram;
+  });
+}
+
+/* ---------- practice quiz ---------- */
+function termToMeaning(x){
+  const w=rand(wordings(x));
+  const others=shuffle(TERMS.filter(y=>y.id!==x.id)).slice(0,3).map(y=>rand(wordings(y)).text);
+  return {ask:`What does "${x.t}" mean?`,opts:shuffle([w.text].concat(others)),right:w.text,id:x.id,meaning:w.text};
+}
+function meaningToTerm(x){
+  const w=rand(wordings(x));
+  const others=shuffle(TERMS.filter(y=>y.id!==x.id&&y.sec===x.sec)).concat(shuffle(TERMS.filter(y=>y.sec!==x.sec)));
+  return {html:`Which word matches this meaning?<br><span style="font-size:17px">&ldquo;${esc(w.text)}&rdquo;</span>`,opts:shuffle([x.t].concat(others.slice(0,3).map(y=>y.t))),right:x.t,id:x.id,meaning:w.text};
+}
+function factQuestions(){
+  const shells=[["1st",2],["2nd",8],["3rd",18],["4th",32]];
+  const sh=rand(shells), np=rand(NEUTRON_PRACTICE), n=np[1]-np[0];
+  const wrongN=shuffle([np[1],np[0],np[1]+np[0],n+1,n-1].filter(v=>v!==n&&v>0)).slice(0,3);
+  return [
+    {ask:`How many electrons does the ${sh[0]} shell hold?`,opts:["2","8","18","32"],right:String(sh[1])},
+    {ask:`An atom has a mass number of ${np[1]} and an atomic number of ${np[0]}. How many neutrons does it have?`,opts:shuffle([String(n)].concat(wrongN.map(String))),right:String(n),why:`Mass number minus atomic number: ${np[1]} − ${np[0]} = ${n}.`},
+    {ask:"Which gas makes up most of the Earth's atmosphere?",opts:shuffle(["Nitrogen","Oxygen","Carbon dioxide","Hydrogen"]),right:"Nitrogen"},
+    {ask:"Number of neutrons in an atom =",opts:shuffle(["Mass Number − Atomic Number","Atomic Number − Mass Number","Mass Number + Atomic Number","Atomic Number × 2"]),right:"Mass Number − Atomic Number"},
+    {ask:"Which particle has a positive charge?",opts:["Proton","Neutron","Electron"],right:"Proton"},
+    {ask:"Which particle has no charge?",opts:["Proton","Neutron","Electron"],right:"Neutron"},
+    {ask:"Which particle is the lightest of the three main particles in an atom?",opts:["Proton","Neutron","Electron"],right:"Electron"},
+    {ask:"A bond in which electrons are transferred from one atom to another is",opts:["an ionic bond","a covalent bond"],right:"an ionic bond"},
+    {ask:"A bond in which electron pairs are shared between two atoms is",opts:["an ionic bond","a covalent bond"],right:"a covalent bond"},
+    {ask:"Density is found by dividing",opts:shuffle(["the mass by the volume","the volume by the mass","the mass by the number of atoms","the volume by the number of atoms"]),right:"the mass by the volume"},
+    {ask:"The four well-known states of matter are solid, liquid, gas, and",opts:shuffle(["plasma","steam","energy","metal"]),right:"plasma"},
+    {ask:"Chemical symbols use how many letters?",opts:shuffle(["One or two","Always three","Always one","Four"]),right:"One or two"},
+    {ask:"By the octet rule, how many electrons does an atom try to have in its outer shell?",opts:["2","4","8","18"],right:"8"},
+    {ask:"A mixture can be separated by",opts:shuffle(["physical means","chemical means only","no means at all","adding electrons"]),right:"physical means"},
+    {ask:"A solution is a",opts:shuffle(["homogeneous mixture","kind of atom","kind of bond","synthetic element"]),right:"homogeneous mixture"}
+  ];
+}
+function quiz(){
+  const terms=shuffle(TERMS.slice()), facts=shuffle(factQuestions());
+  const qs=[];
+  terms.slice(0,6).forEach(x=>qs.push(termToMeaning(x)));
+  terms.slice(6,12).forEach(x=>qs.push(meaningToTerm(x)));
+  facts.slice(0,8).forEach(q=>qs.push(q));
+  shuffle(qs);
+  runChoices("Practice Quiz",qs,(right,wrong)=>{
+    if(state.bestQuiz===null||right>state.bestQuiz){ state.bestQuiz=right; }
+    save();
+    screen(`${topbar("Practice Quiz")}<div class="card center"><h2>Quiz done</h2><div class="score">${right} / ${qs.length}</div><p class="muted">Best so far: ${state.bestQuiz} of 20</p></div>
+      ${wrong.length?`<div class="card"><b>Go over these</b><ol class="wrong">${wrong.map(q=>`<li>${q.id?`<b>${esc(TBY[q.id].t)}</b>: ${esc(q.meaning)}`:`${esc(q.ask)} <b>${esc(q.right)}</b>`}</li>`).join("")}</ol></div>`:""}
+      <div class="two"><button class="btn" data-home>Home</button><button class="btn primary" id="again">New quiz</button></div>`);
+    $("#again").onclick=quiz;
+  });
+}
+
+home();
+})();
+</script>
+</body>
+</html>
