@@ -447,14 +447,21 @@ function diagram(){
 }
 
 /* ---------- practice quiz ---------- */
+/* Terms too close in meaning to be offered as the wrong answer for each other:
+   by the handouts' own wording, either one could be defended as right. */
+const TOO_CLOSE=[["atomicmass","massnum"],["atomicmass","mass"],["compound","molecule"],["mixture","solution"],
+  ["shell","subshell"],["shell","cloud"],["subshell","cloud"],["element","synthetic"],
+  ["subatomic","proton"],["subatomic","neutron"],["subatomic","electrons"]];
+function tooClose(a,b){ return TOO_CLOSE.some(p=>(p[0]===a&&p[1]===b)||(p[0]===b&&p[1]===a)); }
+function canPair(x,y){ return y.id!==x.id && !tooClose(x.id,y.id); }
 function termToMeaning(x){
   const w=rand(wordings(x));
-  const others=shuffle(TERMS.filter(y=>y.id!==x.id)).slice(0,3).map(y=>rand(wordings(y)).text);
+  const others=shuffle(TERMS.filter(y=>canPair(x,y))).slice(0,3).map(y=>rand(wordings(y)).text);
   return {ask:`What does "${x.t}" mean?`,opts:shuffle([w.text].concat(others)),right:w.text,id:x.id,meaning:w.text};
 }
 function meaningToTerm(x){
   const w=rand(wordings(x));
-  const others=shuffle(TERMS.filter(y=>y.id!==x.id&&y.sec===x.sec)).concat(shuffle(TERMS.filter(y=>y.sec!==x.sec)));
+  const others=shuffle(TERMS.filter(y=>canPair(x,y)&&y.sec===x.sec)).concat(shuffle(TERMS.filter(y=>canPair(x,y)&&y.sec!==x.sec)));
   return {html:`Which word matches this meaning?<br><span style="font-size:17px">&ldquo;${esc(w.text)}&rdquo;</span>`,opts:shuffle([x.t].concat(others.slice(0,3).map(y=>y.t))),right:x.t,id:x.id,meaning:w.text};
 }
 function factQuestions(){
@@ -465,6 +472,7 @@ function factQuestions(){
     {ask:`How many electrons does the ${sh[0]} shell hold?`,opts:["2","8","18","32"],right:String(sh[1])},
     {ask:`An atom has a mass number of ${np[1]} and an atomic number of ${np[0]}. How many neutrons does it have?`,opts:shuffle([String(n)].concat(wrongN.map(String))),right:String(n),why:`Mass number minus atomic number: ${np[1]} − ${np[0]} = ${n}.`},
     {ask:"Which gas makes up most of the Earth's atmosphere?",opts:shuffle(["Nitrogen","Oxygen","Carbon dioxide","Hydrogen"]),right:"Nitrogen"},
+    {ask:"Atomic mass rounded to the nearest whole number is the",opts:shuffle(["mass number","atomic number","isotope","ion"]),right:"mass number",why:"Atomic mass is the mass of the whole atom. Rounded to a whole number, it gives the mass number."},
     {ask:"Number of neutrons in an atom =",opts:shuffle(["Mass Number − Atomic Number","Atomic Number − Mass Number","Mass Number + Atomic Number","Atomic Number × 2"]),right:"Mass Number − Atomic Number"},
     {ask:"Which particle has a positive charge?",opts:["Proton","Neutron","Electron"],right:"Proton"},
     {ask:"Which particle has no charge?",opts:["Proton","Neutron","Electron"],right:"Neutron"},
