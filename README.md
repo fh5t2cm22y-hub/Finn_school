@@ -24,6 +24,6 @@ A study guide made from the class handouts on matter, atoms, and bonding.
 
 Open it here: [Matter and Atoms](https://fh5t2cm22y-hub.github.io/Finn_school/matter-study-guide/)
 
-It has a study sheet that can be printed, flash cards, fill-in-the-blank practice using the handout sentences, a drill on the parts and charges of an atom, and a 20-question practice quiz. All answers are the ones given on the handouts. Where the two handouts word a term differently, both wordings are shown.
+It has a study sheet that can be printed, flash cards, a timed matching game (words to definitions), fill-in-the-blank practice using the handout sentences, a drill on the parts and charges of an atom, and a 20-question practice quiz. All answers are the ones given on the handouts. Where the two handouts word a term differently, both wordings are shown.
 
 The page is the single file `matter-study-guide/index.html`. The copied handout text is in `matter-study-guide/source-notes.md`.

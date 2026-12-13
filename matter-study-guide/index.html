@@ -93,6 +93,23 @@ p{margin:8px 0}
 .wrong{padding-left:20px;margin:8px 0 0}
 .wrong li{margin-bottom:10px}
 .score{font-size:46px;font-weight:700;margin:4px 0}
+/* matching game */
+.stats{display:flex;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:15px;position:relative}
+.stats b{font-size:18px;font-variant-numeric:tabular-nums}
+.pen{position:absolute;left:58px;top:-6px;color:var(--red);font-weight:700;opacity:0;pointer-events:none}
+.pen.show{animation:pen .9s ease-out}
+@keyframes pen{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-18px)}}
+.mwords{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0 10px;display:flex;flex-wrap:wrap;gap:8px}
+.mw{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:48px;padding:8px 14px;font-weight:700;font-size:17px}
+.mdefs{display:grid;gap:8px}
+.md{border:2px solid var(--line);background:#fff;border-radius:12px;min-height:48px;padding:10px 12px;font-size:16px;text-align:left;line-height:1.4}
+.mw.sel,.md.sel{border-color:var(--blue);background:var(--blue-soft)}
+.mw.ok,.md.ok{border-color:var(--green);background:var(--green-soft)}
+.mw.no,.md.no{border-color:var(--red);background:var(--red-soft);animation:shake .35s}
+.mw.gone{visibility:hidden}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.bigtime{font-size:52px;font-weight:700;font-variant-numeric:tabular-nums;margin:4px 0}
+@media(prefers-reduced-motion:reduce){.pen.show,.mw.no,.md.no{animation:none}}
 @media(max-width:360px){.wrap{padding-left:10px;padding-right:10px}.fc-term{font-size:28px}.qtext{font-size:18px}}
 @media print{
   body{background:#fff;font-size:12pt}
@@ -220,10 +237,10 @@ const NEUTRON_PRACTICE=[[4,9],[6,12],[7,14],[8,16],[9,19],[11,23],[12,24],[13,27
 const KEY="matterStudyGuide.v1";
 const app=document.getElementById("app");
 const $=q=>app.querySelector(q);
-let screenId=0;
+let screenId=0, stopScreen=null;
 
 /* ---------- saved progress ---------- */
-function blank(){return {cards:{},bestQuiz:null,fillBest:{},quizMiss:{}};}
+function blank(){return {cards:{},bestQuiz:null,fillBest:{},quizMiss:{},matchBest:{}};}
 function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&typeof s==="object"){ const b=blank(); return Object.assign(b,s); } }catch(err){} return blank(); }
 let state=load();
 function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(err){} }
@@ -241,7 +258,9 @@ function judge(typed,answers){
   for(const a of answers){ const A=norm(a); if(A.length>=5 && /[a-z]/.test(A) && edits(t,A)<=(A.length>=9?2:1)) return "almost"; }
   return "no";
 }
-function screen(html){ screenId++; app.innerHTML=html; window.scrollTo(0,0); }
+function screen(html){ screenId++; if(stopScreen){stopScreen();stopScreen=null;} app.innerHTML=html; window.scrollTo(0,0); }
+function later(fn,ms){ const id=screenId; setTimeout(()=>{ if(id===screenId) fn(); },ms); }
+function fmtTime(sec){sec=Math.max(0,Math.round(sec));const m=Math.floor(sec/60),r=sec%60;return m+":"+(r<10?"0":"")+r;}
 function topbar(title){return '<div class="topbar"><button class="back" data-home>&lsaquo; Home</button><div class="title">'+esc(title)+'</div><div class="spacer"></div></div>';}
 document.addEventListener("click",ev=>{ if(ev.target.closest("[data-home]")) home(); });
 
@@ -278,13 +297,14 @@ function home(){
    <div class="menu">
     <button data-go="sheet"><b>Study Sheet</b><span>Every term and fact on one page. Can be printed.</span></button>
     <button data-go="cards"><b>Flash Cards</b><span>See the word, say the meaning, then flip.</span></button>
+    <button data-go="match"><b>Match</b><span>Match each word to its definition. Race the clock.</span></button>
     <button data-go="fill"><b>Fill in the Blanks</b><span>The vocabulary sheet sentences. Type the missing word.</span></button>
     <button data-go="diagram"><b>Parts of an Atom</b><span>Name each part of the drawing and give its charge.</span></button>
     <button data-go="quiz"><b>Practice Quiz</b><span>20 questions from everything, scored at the end.</span></button>
    </div>
    <p class="tip">${known<10?"New here? Read the Study Sheet once, then go through the Flash Cards.":"Fill in the Blanks uses the same sentences as the vocabulary sheet. The Practice Quiz mixes everything."}</p>
    <p class="foot">Progress is saved in this browser on this device. <button class="linkbtn" id="reset" style="font-size:13px;padding:4px">Erase progress</button></p>`);
-  const go={sheet:sheet,cards:cards,fill:fillIntro,diagram:diagram,quiz:quiz};
+  const go={sheet:sheet,cards:cards,match:matchIntro,fill:fillIntro,diagram:diagram,quiz:quiz};
   app.querySelectorAll("[data-go]").forEach(b=>{b.onclick=()=>go[b.dataset.go]();});
   const rs=$("#reset"); let armed=false;
   rs.onclick=()=>{ if(!armed){ armed=true; rs.textContent="Tap again to erase all progress"; rs.style.color="var(--red)"; return; } state=blank(); save(); home(); };
@@ -444,6 +464,99 @@ function diagram(){
       <div class="two"><button class="btn" data-home>Home</button><button class="btn primary" id="again">Again</button></div>`);
     $("#again").onclick=diagram;
   });
+}
+
+/* ---------- matching game ----------
+   Each round shows up to 5 words and their definitions, plus 1 extra definition that matches none of them,
+   so the last pair is never a free pick. Words that are too close in meaning (TOO_CLOSE) never share a round. */
+const MATCH_SETS=[{id:"all",name:"All "+TERMS.length+" words",pick:()=>true}].concat(SECTIONS.map(S=>({id:S.id,name:S.name,pick:x=>x.sec===S.id})));
+const MATCH_PER_ROUND=5, MATCH_PENALTY=5;
+function matchRounds(list){
+  /* Words with the most close partners are placed first; each goes to the smallest round it fits in.
+     If one does not fit anywhere, start over with one more round, so round sizes stay even. */
+  const partners=x=>list.filter(y=>tooClose(x.id,y.id)).length;
+  const order=shuffle(list.slice()).sort((a,b)=>partners(b)-partners(a));
+  for(let k=Math.ceil(list.length/MATCH_PER_ROUND);;k++){
+    const groups=[]; for(let i=0;i<k;i++) groups.push([]);
+    const ok=order.every(x=>{
+      const fit=groups.filter(g=>g.length<MATCH_PER_ROUND&&g.every(y=>!tooClose(x.id,y.id)));
+      if(!fit.length) return false;
+      const least=Math.min(...fit.map(g=>g.length));
+      rand(fit.filter(g=>g.length===least)).push(x); return true;
+    });
+    if(ok) return shuffle(groups);
+  }
+}
+function matchIntro(){
+  screen(`${topbar("Match")}<div class="card">
+    <p style="margin-top:0">Tap a word, then tap its definition. (Definition first works too.) When every word in a round is matched, the next round starts.</p>
+    <p>Each round has one extra definition that goes with none of the words, so the last pair is not a free pick.</p>
+    <p>Each wrong match adds <b>${MATCH_PENALTY} seconds</b> to your time.</p></div>
+    <div class="menu">${MATCH_SETS.map(S=>{const n=TERMS.filter(S.pick).length, b=state.matchBest[S.id];return `<button data-set="${S.id}"><b>${esc(S.name)}</b><span>${n} words${b!=null?` &middot; best time ${fmtTime(b)}`:""}</span></button>`;}).join("")}</div>`);
+  app.querySelectorAll("[data-set]").forEach(b=>{ b.onclick=()=>matchPlay(MATCH_SETS.find(S=>S.id===b.dataset.set)); });
+}
+function matchPlay(S){
+  const list=TERMS.filter(S.pick), rounds=matchRounds(list), total=list.length;
+  const missed=new Set(); let mistakes=0, done=0, r=0, words=[], defs=[], sel=null, busy=false;
+  const t0=Date.now(), elapsed=()=>(Date.now()-t0)/1000+mistakes*MATCH_PENALTY;
+  screen(`${topbar("Match")}<div class="stats"><span>Time <b id="tm">0:00</b></span><span>Mistakes <b id="mk">0</b></span><span>Left <b id="lf">${total}</b></span><span class="pen" id="pen">+${MATCH_PENALTY} s</span></div>
+    <div class="muted center small" id="rd"></div><div class="mwords" id="mw"></div><div class="mdefs" id="mdf"></div>`);
+  const tm=$("#tm"), mk=$("#mk"), lf=$("#lf"), pen=$("#pen"), rd=$("#rd"), mw=$("#mw"), mdf=$("#mdf");
+  const iv=setInterval(()=>{tm.textContent=fmtTime(Math.floor(elapsed()));},250);
+  stopScreen=()=>clearInterval(iv);
+  function startRound(){
+    const g=rounds[r];
+    const extra=shuffle(TERMS.filter(y=>!g.includes(y)&&g.every(x=>!tooClose(x.id,y.id))))[0];
+    words=shuffle(g.map(x=>({x:x,done:false})));
+    defs=shuffle(g.concat(extra?[extra]:[]).map(x=>({x:x,text:rand(wordings(x)).text,done:false})));
+    sel=null; draw(); window.scrollTo(0,0);
+  }
+  function draw(){
+    rd.textContent=`Round ${r+1} of ${rounds.length}`;
+    mw.innerHTML=words.map((w,i)=>`<button class="mw${w.done?" gone":""}${sel&&sel.side==="w"&&sel.i===i?" sel":""}" data-w="${i}"${w.done?" disabled":""}>${esc(w.x.t)}</button>`).join("");
+    mdf.innerHTML=defs.map((d,i)=>d.done?"":`<button class="md${sel&&sel.side==="d"&&sel.i===i?" sel":""}" data-d="${i}">${esc(d.text)}</button>`).join("");
+  }
+  function tap(ev){
+    if(busy) return;
+    const b=ev.target.closest("button"); if(!b||b.disabled) return;
+    const side=b.dataset.w!==undefined?"w":"d", i=Number(side==="w"?b.dataset.w:b.dataset.d);
+    if(!sel||sel.side===side){ sel=(sel&&sel.side===side&&sel.i===i)?null:{side:side,i:i}; draw(); return; }
+    const wi=side==="w"?i:sel.i, di=side==="d"?i:sel.i; sel=null;
+    const w=words[wi], d=defs[di];
+    const wb=mw.querySelector(`[data-w="${wi}"]`), db=mdf.querySelector(`[data-d="${di}"]`);
+    wb.classList.remove("sel"); db.classList.remove("sel");
+    busy=true;
+    if(w.x===d.x){
+      wb.classList.add("ok"); db.classList.add("ok");
+      w.done=true; d.done=true; done++; lf.textContent=total-done;
+      later(()=>{
+        busy=false;
+        if(words.every(x=>x.done)){ r++; if(r<rounds.length) startRound(); else finish(); }
+        else draw();
+      },300);
+    } else {
+      mistakes++; mk.textContent=mistakes; missed.add(w.x.id);
+      wb.classList.add("no"); db.classList.add("no");
+      pen.classList.remove("show"); void pen.offsetWidth; pen.classList.add("show");
+      tm.textContent=fmtTime(Math.floor(elapsed()));
+      later(()=>{busy=false; draw();},450);
+    }
+  }
+  mw.onclick=tap; mdf.onclick=tap;
+  function finish(){
+    clearInterval(iv); stopScreen=null;
+    const t=elapsed(), prev=state.matchBest[S.id], isBest=prev==null||t<prev;
+    if(isBest){ state.matchBest[S.id]=t; save(); }
+    const miss=list.filter(x=>missed.has(x.id));
+    screen(`${topbar("Match")}<div class="card center"><h2>All ${total} matched</h2>
+      <div class="bigtime">${fmtTime(t)}</div>
+      <p>${mistakes} mistake${mistakes===1?"":"s"}${mistakes?` (that added ${mistakes*MATCH_PENALTY} seconds)`:""}</p>
+      <p><b>${isBest?(prev==null?"Your first best time for this set. Now try to beat it.":`New best time! Your old best was ${fmtTime(prev)}.`):`Your best time for this set is ${fmtTime(prev)}.`}</b></p></div>
+      ${miss.length?`<div class="card"><b>Words to work on</b><dl class="sheet">${miss.map(termHTML).join("")}</dl></div>`:`<div class="card center"><p>No mistakes at all.</p></div>`}
+      <div class="two"><button class="btn" id="back">Pick a set</button><button class="btn primary" id="again">Play again</button></div>`);
+    $("#back").onclick=matchIntro; const a=$("#again"); a.onclick=()=>matchPlay(S); a.focus();
+  }
+  startRound();
 }
 
 /* ---------- practice quiz ---------- */
